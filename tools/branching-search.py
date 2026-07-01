@@ -60,7 +60,7 @@ def search_files(query_terms, searched_already=None):
         try:
             with open(filepath, 'r', encoding='utf-8') as f:
                 lines = f.readlines()
-        except:
+        except (IOError, OSError, UnicodeDecodeError):
             continue
         
         for i, line in enumerate(lines):
